@@ -1,0 +1,19 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        VITE_CONVEX_URL: ${VITE_CONVEX_URL}
+    ports:
+      - "3000:80"
+    depends_on:
+      - converter
+
+  # Excel/CSV converter microservice (runs at port 8080 internally)
+  # Replace the image below with the actual converter image or build context.
+  converter:
+    image: converter:latest
+    # build:
+    #   context: ../converter
+    ports:
+      - "8080:8080"
